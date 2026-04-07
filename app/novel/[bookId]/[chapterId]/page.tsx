@@ -71,22 +71,12 @@ export default async function NovelReader({
       <article className="max-w-2xl mx-auto mt-20 px-6 relative z-10">
         {bookId === "01" && (
           <>
-            <CognitiveDebris />
-            
-            {/* Scrollbar Anomali - Hanya aktif saat komponen ini dirender */}
+            <CognitiveDebris lang={lang} />
             <style dangerouslySetInnerHTML={{__html: `
-              ::-webkit-scrollbar {
-                width: 4px;
-              }
-              ::-webkit-scrollbar-track {
-                background: #080808; /* Sesuai warna background web */
-              }
-              ::-webkit-scrollbar-thumb {
-                background: #7f1d1d; /* Merah darah gelap ala Tailwind */
-              }
-              ::-webkit-scrollbar-thumb:hover {
-                background: #dc2626; /* Merah menyala/glitch pas disorot */
-              }
+              ::-webkit-scrollbar { width: 4px; }
+              ::-webkit-scrollbar-track { background: #080808; }
+              ::-webkit-scrollbar-thumb { background: #7f1d1d; }
+              ::-webkit-scrollbar-thumb:hover { background: #dc2626; }
             `}} />
           </>
         )}
@@ -129,6 +119,15 @@ export default async function NovelReader({
           >
             {chapterData.content}
           </ReactMarkdown>
+        </div>
+
+        <div className="mt-24 pt-12 border-t border-gray-900">
+          <ChapterNav 
+            bookId={bookId} 
+            currentId={chapterId} 
+            allChapters={allChapters} 
+            lang={lang} 
+          />
         </div>
       </article>
     </main>

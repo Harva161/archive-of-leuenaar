@@ -1,10 +1,13 @@
 "use client";
 import { useState, useEffect } from 'react';
 
-export default function CognitiveDebris() {
+export default function CognitiveDebris({ lang = "en" }) {
   const [display, setDisplay] = useState('0X0000');
   const [isGlitching, setIsGlitching] = useState(false);
   const [mounted, setMounted] = useState(false);
+
+  const alertText = lang === "id" ? "SYSTEM_ALERT: ERROR_FRACTURE_" : "SYSTEM_ALERT: ERROR_FRACTURE_";
+  const remainingText = lang === "id" ? "ERA_TERSISA" : "REMAINING_ERAS";
 
   useEffect(() => {
     setMounted(true);
@@ -24,7 +27,6 @@ export default function CognitiveDebris() {
       const scrambleInterval = setInterval(() => {
         setDisplay('0X' + generateHex());
         iterations++;
-
         if (iterations >= maxIterations) {
           clearInterval(scrambleInterval);
           setDisplay('0X' + generateHex());
@@ -34,9 +36,7 @@ export default function CognitiveDebris() {
     };
 
     const mainLoop = setInterval(triggerGlitchTransition, 3500);
-
     triggerGlitchTransition();
-
     return () => clearInterval(mainLoop);
   }, []);
 
@@ -88,8 +88,8 @@ export default function CognitiveDebris() {
         }
       `}} />
 
-      <span className="opacity-70">
-        [SYSTEM_ALERT: ERROR_TIMELINE_//
+      <span className="opacity-70 uppercase">
+        [{alertText} //
       </span>
       
       <span 
@@ -102,7 +102,9 @@ export default function CognitiveDebris() {
       <span className="opacity-70">]</span>
       
       <br />
-      <span className="text-[10px] opacity-50 mt-1 block">[REMAINING_ERAS: 11]</span>
+      <span className="text-[10px] opacity-50 mt-1 block uppercase">
+        [{remainingText}: 11]
+      </span>
     </div>
   );
 }
