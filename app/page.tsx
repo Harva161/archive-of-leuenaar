@@ -1,7 +1,7 @@
 import Link from "next/link";
 import connectDB from "../lib/mongodb";
 import { Book } from "../models/Archive";
-import ExpandableSynopsis from "../components/ExpandableSynopsis"; // Import komponen baru kita
+import ExpandableSynopsis from "../components/ExpandableSynopsis";
 
 export default async function Home({
   searchParams,
@@ -10,14 +10,10 @@ export default async function Home({
 }) {
   const { lang = "en" } = await searchParams;
 
-  // 1. Panggil satpam buat buka brankas
   await connectDB();
 
-  // 2. Ambil data buku dari MongoDB sesuai bahasa
-  // .lean() dipakai biar datanya jadi objek JavaScript murni (wajib buat Next.js)
   const booksData = await Book.find({ lang }).sort({ bookId: 1 }).lean();
 
-  // 3. Rapikan datanya buat ditampilin
   const books = booksData.map((book: any) => ({
     id: book.bookId,
     title: book.title,
@@ -70,7 +66,6 @@ export default async function Home({
                     </span>
                   </div>
                   
-                  {/* --- Fitur Truncate Sinopsis Terpasang di Sini --- */}
                   <ExpandableSynopsis text={book.synopsis} />
                   
                   <div className="w-full h-[1px] bg-gray-900 group-hover:bg-gray-800 transition-colors"></div>
